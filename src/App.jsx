@@ -9,6 +9,7 @@ import store from './store/store'
 import Login from './pages/Login'
 import Visits from './pages/Visits'
 import About from './pages/About'
+import Search from './pages/Search'
 
 function App() {
   const [mode, setMode] = useState('light')
@@ -28,6 +29,7 @@ function App() {
           <nav className="site-nav">
             <Link to="/login">Вход</Link>
             <Link to="/visits">Приёмы</Link>
+            <Link to="/search">Поиск приёмов</Link>
             <Link to="/about">О нас</Link>
             <Button
               variant="contained"
@@ -47,6 +49,7 @@ function App() {
 
             <Route path="/visits" element={<Visits />} />
             <Route path="/about" element={<About />} />
+            <Route path="/search" element={<Search />} />
           </Routes>
         </main>
       </div>
