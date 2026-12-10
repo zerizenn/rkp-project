@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { showDoctors } from '../store/actions/doctorsActions'
 import { useSelector } from 'react-redux'
 import Spinner from './Spinner'
 
@@ -13,6 +15,19 @@ const emptyForm = {
 
 function VisitForm({ onAddVisit }) {
      const [form, setForm] = useState(emptyForm)
+     const submitTimeout = useRef(null)
+     const [isSubmitting, setIsSubmitting] = useState(false)
+     const dispatch = useDispatch()
+
+     const doctors = useSelector((state) => state.doctors.doctors)
+     const doctorsLoading = useSelector((state) => state.doctors.loading)
+     const doctorsLoaded = useSelector((state) => state.doctors.loaded)
+
+  useEffect(() => {
+    if (!doctorsLoaded) {
+      dispatch(showDoctors())
+    }
+  }, [dispatch, doctorsLoaded])
 
   function handleChange(event) {
     const { name, value } = event.target
