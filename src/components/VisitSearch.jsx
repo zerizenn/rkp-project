@@ -5,6 +5,7 @@ import MuiCard from './ui/MuiCard'
 import VisitTableMUI from './VisitTableMUI'
 import { useDispatch } from 'react-redux'
 import { deleteVisit, deleteVisits} from '../store/actions/visitsActions'
+import StyledButton from './ui/StyledButton'
 
 function VisitSearch() {
   const visits = useSelector((state) => state.visits.visits)
@@ -47,7 +48,9 @@ function VisitSearch() {
           onChange={(event) => setSearch(event.target.value)}
         />
 
-        <button type="submit">Найти</button>
+        <StyledButton type="submit" variant="contained" color="primary">
+          Найти
+        </StyledButton>
       </form>
 
       <h3>Результаты поиска</h3>
