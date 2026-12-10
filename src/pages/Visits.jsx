@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import VisitForm from '../components/VisitForm'
-import VisitTable from '../components/VisitTable'
-import { showVisits, createVisit, deleteVisit } from '../store/actions/visitsActions'
+import VisitTableMUI from '../components/VisitTableMUI'
+import { showVisits, createVisit, deleteVisit, deleteVisits } from '../store/actions/visitsActions'
 
 function Visits() {
   const visits = useSelector(state => state.visits.visits)
@@ -22,6 +22,10 @@ function Visits() {
     dispatch(deleteVisit(id))
   }
 
+  function handleDeleteVisits(ids) {
+    dispatch(deleteVisits(ids))
+  }
+
   if (loading) return <p>Загрузка...</p>
   if (error) return <p>Ошибка: {error}</p>
 
@@ -30,7 +34,7 @@ function Visits() {
       <h1>Ветеринарная клиника</h1>
       <VisitForm onAddVisit={handleAddVisit} />
       <h2>Приёмы</h2>
-      <VisitTable visits={visits} onDeleteVisit={handleDeleteVisit} />
+      <VisitTableMUI visits={visits} onDeleteVisit={handleDeleteVisit} onDeleteVisits={handleDeleteVisits}/>
     </section>
   )
 }

@@ -37,3 +37,8 @@ export const deleteVisit = createAsyncThunk(
   'visits/deleteVisit',
   async (visitId) => visitId,
 )
+
+export const deleteVisits = createAsyncThunk(
+  'visits/deleteVisits',
+  async (visitIds) => visitIds,
+)

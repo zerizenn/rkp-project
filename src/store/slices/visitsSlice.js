@@ -3,6 +3,7 @@ import {
   createVisit,
   deleteVisit,
   showVisits,
+  deleteVisits,
 } from '../actions/visitsActions'
 
 const visitsSlice = createSlice({
@@ -47,11 +48,10 @@ const visitsSlice = createSlice({
         state.loading = true
         state.error = null
       })
-      .addCase(deleteVisit.fulfilled, (state, action) => {
+      .addCase(deleteVisits.fulfilled, (state, action) => {
         state.visits = state.visits.filter(
-          (visit) => visit.id !== action.payload,
+        (visit) => !action.payload.includes(visit.id)
         )
-        state.loading = false
       })
       .addCase(deleteVisit.rejected, (state, action) => {
         state.loading = false
