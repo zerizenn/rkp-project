@@ -9,6 +9,7 @@ const initialVisits = [
     ownerName: 'Иван Петров',
     ownerPhone: '+375(33)345-60-12',
     doctorName: 'Смирнова А.В.',
+    visitDate: '2026-09-10',
   },
   {
     id: 2,
@@ -18,6 +19,7 @@ const initialVisits = [
     ownerName: 'Мария Орлова',
     ownerPhone: '+375(29)123-45-67',
     doctorName: 'Кузнецов Д.С.',
+    visitDate: '2026-09-11',
   },
 ]
 

@@ -11,6 +11,7 @@ const emptyForm = {
   ownerName: '',
   ownerPhone: '',
   doctorName: '',
+  visitDate: '',
 }
 
 function VisitForm({ onAddVisit }) {
@@ -41,6 +42,11 @@ function VisitForm({ onAddVisit }) {
 
     if (!form.petName || !form.species || !form.age || !form.ownerName || !form.ownerPhone || !form.doctorName) {
       alert('Заполните все поля формы')
+      return
+    }
+
+    if (!form.visitDate) {
+      alert('Выберите дату приёма')
       return
     }
 
@@ -87,6 +93,14 @@ function VisitForm({ onAddVisit }) {
         </label>
       </div>
  
+      <div className="form-group">
+        <span className="form-legend">Дата приёма</span>
+        <label>
+          Дата
+          <input type="date" name="visitDate" value={form.visitDate} onChange={handleChange} disabled={isSubmitting}/>
+        </label>
+      </div>
+
       <div className="form-group">
         <span className="form-legend">Врач</span>
         <label>

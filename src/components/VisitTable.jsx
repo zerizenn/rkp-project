@@ -1,26 +1,5 @@
 import VisitRow from './VisitRow'
 
-const visits = [
-  {
-    id: 1,
-    petName: 'Барсик',
-    species: 'Кот',
-    age: '3',
-    ownerName: 'Иван Петров',
-    ownerPhone: '+375(33)345-60-12',
-    doctorName: 'Смирнова А.В.',
-  },
-  {
-    id: 2,
-    petName: 'Рекс',
-    species: 'Собака',
-    age: '5',
-    ownerName: 'Мария Орлова',
-    ownerPhone: '+375(29)123-45-67',
-    doctorName: 'Кузнецов Д.С.',
-  },
-]
-
 function VisitTable({ visits, onDeleteVisit }) {
   return (
     <table className="visits-table">
@@ -33,13 +12,14 @@ function VisitTable({ visits, onDeleteVisit }) {
           <th>Владелец</th>
           <th>Телефон</th>
           <th>Врач</th>
+          <th>Дата приёма</th>
           <th>Действие</th>
         </tr>
       </thead>
       <tbody>
         {visits.length === 0 ? (
           <tr>
-            <td colSpan="8" style={{ textAlign: 'center' }}>
+            <td colSpan="9" style={{ textAlign: 'center' }}>
               Пока нет ни одного приёма
             </td>
           </tr>

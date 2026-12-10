@@ -8,6 +8,7 @@ function VisitRow({ visit, rowNumber, onDeleteVisit  }) {
       <td>{visit.ownerName}</td>
       <td>{visit.ownerPhone}</td>
       <td>{visit.doctorName}</td>
+      <td>{visit.visitDate}</td>
       <td>
         <button type="button" className="delete-btn" onClick={() => onDeleteVisit(visit.id)}>
           Удалить
